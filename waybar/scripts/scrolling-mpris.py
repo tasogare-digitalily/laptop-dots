@@ -1,119 +1,129 @@
+#!/usr/bin/env python3
 import subprocess
 import time
 import json
-import sys
+import unicodedata
+import html
 
-# Customization settings (easy to modify)
-GLYPH_FONT_FAMILY="Symbols Nerd Font Mono" # Set to your desired symbols font
-# Those are glyphs that will be always visible at left side of module.
+# Customization settings
+GLYPH_FONT_FAMILY = "Symbols Nerd Font Mono"
 GLYPHS = {
     "paused": "",
     "playing": "",
     "stopped": ""
 }
-DEFAULT_GLYPH = ""  # Glyph when status is unknown or default
-TEXT_WHEN_STOPPED = "Nothing playing right now"  # Text to display when nothing is playing
-SCROLL_TEXT_LENGTH = 20  # Length of the song title part (excludes glyph and space)
-REFRESH_INTERVAL = 0.3 # How often the script updates (in seconds)
-PLAYERCTL_PATH = "/usr/bin/playerctl" # Path to playerctl, use which playerctl to find yours.
+DEFAULT_GLYPH = ""
+TEXT_WHEN_STOPPED = "Nothing playing"
+SCROLL_TEXT_LENGTH = 25  
+REFRESH_INTERVAL = 0.4
+PLAYERCTL_PATH = "/usr/bin/playerctl"
 
-# Function to get player status using playerctl
-def get_player_status():
+# 5 frames * 0.4s refresh interval = 2.0 second pause
+PAUSE_FRAMES = 5 
+
+def get_visual_width(text):
+    """Calculates visual width taking Full-width CJK characters into account."""
+    width = 0
+    for char in text:
+        if unicodedata.east_asian_width(char) in ('W', 'F', 'A'):
+            width += 2
+        else:
+            width += 1
+    return width
+
+def visual_slice(text, max_width):
+    """Slices text up to a strict visual width and pads it perfectly if scrolling."""
+    res = ""
+    current_width = 0
+    for char in text:
+        char_width = 2 if unicodedata.east_asian_width(char) in ('W', 'F', 'A') else 1
+        if current_width + char_width > max_width:
+            break
+        res += char
+        current_width += char_width
+    return res + " " * (max_width - current_width)
+
+def get_player_info():
     try:
-        result = subprocess.run([PLAYERCTL_PATH, 'status'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        status = result.stdout.decode('utf-8').strip().lower()
-        if result.returncode != 0 or not status:
-            return "stopped"  # Default to stopped if no status
-        return status
-    except Exception as e:
-        return "stopped"
-
-# Function to get currently playing song using playerctl
-def get_current_song():
-    try:
-        result = subprocess.run([PLAYERCTL_PATH, 'metadata', 'title'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        song_title = result.stdout.decode('utf-8').strip()
-        if result.returncode != 0 or not song_title:
-            return None  # Return None if no song is playing or an error occurred
-        return song_title
-    except Exception as e:
-        return None
-
-def get_current_artist():
-    try:
-        result = subprocess.run([PLAYERCTL_PATH, 'metadata', 'artist'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        song_artist = result.stdout.decode('utf-8').strip()
-        if result.returncode != 0 or not song_artist:
-            return None  # Return None if no song is playing or an error occurred
-        return song_artist
-    except Exception as e:
-        return None
-
-# Function to generate scrolling text with fixed length
-def scroll_text(text, length=SCROLL_TEXT_LENGTH):
-    text = text.ljust(length)  # Ensure the text is padded to the desired length
-    scrolling_text = text + ' ' + text[:length]  # Add space and repeat start for scrolling effect
-    
-    for i in range(len(scrolling_text) - length):
-        yield scrolling_text[i:i + length]  # Use a generator to yield scrolling parts
-
-def marquee(text, width=SCROLL_TEXT_LENGTH, delay=REFRESH_INTERVAL):
-    padded_text = text + " " * width
-    for i in range(len(padded_text) - width + 1):
-        display_text = padded_text[i:i + width]
-        yield display_text
+        result = subprocess.run(
+            [PLAYERCTL_PATH, 'metadata', '--format', '{{status}}\n{{title}}\n{{artist}}'],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+        )
+        if result.returncode != 0 or not result.stdout.strip():
+            return "stopped", "", ""
+        
+        lines = result.stdout.strip().split('\n')
+        status = lines[0].lower() if len(lines) > 0 else "stopped"
+        title = lines[1] if len(lines) > 1 else ""
+        artist = lines[2] if len(lines) > 2 else ""
+        
+        return status, title, artist
+    except Exception:
+        return "stopped", "", ""
 
 if __name__ == "__main__":
-    scroll_generator = None
-    haveReset = True
-    last = ""
-    combined = ""
-    scrolled_text = TEXT_WHEN_STOPPED
+    last_combined = ""
+    scroll_index = 0
+    pause_counter = 0  # Frame counter to handle the pause at the beginning
 
     while True:
         output = {}
-        
         try:
-            # Get the player status and song title
-            status = get_player_status()
-            song = get_current_song()
-            artist = get_current_artist()
-            if isinstance(song, str) and isinstance(artist, str):
-                combined = song + " -- " + artist
+            status, song, artist = get_player_info()
+            
+            if status != "stopped" and song and artist:
+                combined = f"{song} - {artist}"
+            elif status != "stopped" and song:
+                combined = song
+            else:
+                combined = ""
 
-            if status == "paused":
-                scrolled_text = combined[:SCROLL_TEXT_LENGTH]
+            # If the song changes, reset index and start with a fresh pause
+            if combined != last_combined:
+                scroll_index = 0
+                pause_counter = PAUSE_FRAMES
+                last_combined = combined
 
-            # Get the glyph based on player status
-            glyph = GLYPHS.get(status, DEFAULT_GLYPH)
+            song_width = get_visual_width(combined)
 
-            if combined and status != "paused":
-                if len(combined) > SCROLL_TEXT_LENGTH:  # Adjusted for fixed glyph space
-                    if scroll_generator is None:
-                        scroll_generator = marquee(combined)  # Initialize the generator
-                    try:
-                        scrolled_text = next(scroll_generator)
-                    except StopIteration:
-                        haveReset = True
-                        scroll_generator = marquee(combined)
-                        scrolled_text = next(scroll_generator)
+            if status == "stopped" or not combined:
+                scrolled_text = TEXT_WHEN_STOPPED
+            elif status == "paused":
+                if song_width > SCROLL_TEXT_LENGTH:
+                    scrolled_text = visual_slice(combined, SCROLL_TEXT_LENGTH)
                 else:
-                    scrolled_text = combined.ljust(SCROLL_TEXT_LENGTH)  # Ensure the song title is padded
-                    scroll_generator = None
-            # else:
-                # scrolled_text = TEXT_WHEN_STOPPED.ljust(SCROLL_TEXT_LENGTH)  # Ensure fixed length when stopped
+                    scrolled_text = combined
+            else:
+                # Playing state scrolling logic
+                if song_width > SCROLL_TEXT_LENGTH:
+                    padded_text = combined + "   "
+                    text_len = len(padded_text)
+                    start = scroll_index % text_len
+                    
+                    double_text = padded_text + padded_text
+                    scrolled_text = visual_slice(double_text[start:], SCROLL_TEXT_LENGTH)
+                    
+                    # Handle pausing/scrolling index increments
+                    if pause_counter > 0:
+                        pause_counter -= 1  # Stay on current frame, count down pause
+                    else:
+                        scroll_index += 1
+                        # If the next frame loops back to the very beginning, trigger a pause
+                        if (scroll_index % text_len) == 0:
+                            pause_counter = PAUSE_FRAMES
+                else:
+                    scrolled_text = combined
 
-            # Combine glyph and song text with a fixed space
-            output['text'] = f"<span font_family='{GLYPH_FONT_FAMILY}'>{glyph}</span> {scrolled_text}"
+            glyph = GLYPHS.get(status, DEFAULT_GLYPH)
+            safe_text = html.escape(scrolled_text)
+            
+            font_stack = "Noto Sans Mono CJK JP, Noto Sans CJK JP Mono, Symbols Nerd Font Mono"
+            output['text'] = f"<span font_desc='{font_stack}' size='200%'>{glyph}  {safe_text}</span>"
+            output['class'] = status
 
         except Exception as e:
-            output['text'] = f" Error: {str(e)}".ljust(SCROLL_TEXT_LENGTH + 2)  # Show error with stop symbol
+            output['text'] = " Error"
+            output['class'] = "stopped"
 
-        # Print the JSON-like output
-        print(json.dumps(output), end='\n')
-        if haveReset:
-            time.sleep(REFRESH_INTERVAL * 5)
-            haveReset = False
-
+        print(json.dumps(output), flush=True)
         time.sleep(REFRESH_INTERVAL)
-

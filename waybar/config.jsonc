@@ -4,7 +4,7 @@
         "reload_style_on_change": true,
         "modules-left": ["group/leftmostGroup", "custom/mpris"],
         "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["group/expand", "wireplumber", "bluetooth","network","battery"],
+        "modules-right": ["group/expand", "wireplumber", "bluetooth","network"],
 
         "mpris": {
  	        "format": " {status_icon} {dynamic}",
@@ -20,13 +20,14 @@
         },
 
         "custom/mpris": {
-		"exec": "python3 -u .config/waybar/scripts/scrolling-mpris.py",
-		"format": "{text}",
-        "justify": "left",
-        "align": "left",
-		"return-type": "json",
-		"on-click": "playerctl play-pause"
-	},
+            "exec": "python3 -u ~/.config/waybar/scripts/scrolling-mpris.py",
+            "return-type": "json",
+            "format": "{}", 
+            "restart-interval": 1, // Ensures if the script crashes, it restarts immediately
+            "on-click": "playerctl play-pause",
+            "on-scroll-up": "playerctl next",
+            "on-scroll-down": "playerctl previous"
+        },
 
         "group/leftmostGroup": {
             "orientation": "horizontal",
@@ -52,17 +53,17 @@
                 "10": "十"
             },
             "persistent-workspaces": {
-                "*": [ 1,2,3,4,5 ]
+                "*": [ 1,2,3,4,5,6,7,8,9,10 ]
             }
         },
         "custom/notification": {
             "tooltip": false,
             "format": "",
-            "on-click": "swaync-client -t -sw",
+            "on-click": "noctalia msg panel-toggle control-center",
             "escape": true
         },
         "clock": {
-            "format": "{:%I:%M:%S %p} ",
+            "format": "{:%I:%M:%S %p - %m/%d} ",
             "interval": 1,   
             "tooltip-format": "<tt>{calendar}</tt>",
             "calendar": {
@@ -77,7 +78,7 @@
         },
         "network": {
             "format-wifi": "",
-            "format-ethernet":"",
+            "format-ethernet":"  ",
             "format-disconnected": "",
             "tooltip-format-disconnected": "Error",
             "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
@@ -98,10 +99,10 @@
         },
         "wireplumber": {
             "scroll-step": 5,
-            "format": "{icon} {volume}%",
+            "format": "{icon}   {volume}%",
             "format-bluetooth": "{icon} {volume}% ",
             "format-bluetooth-muted": " {icon}",
-            "format-muted": "",
+            "format-muted": "   {volume}%",
             "format-icons": {
                 "headphone": "",
                 "hands-free": "",
@@ -111,34 +112,15 @@
                 "car": "",
                 "default": ["", "", ""]
             },
-            "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        },
-        "battery": {
-            "interval":30,
-            "states": {
-                "good": 95,
-                "warning": 30,
-                "critical": 20
-            },
-            "format": "{capacity}% {icon}",
-            "format-charging": "{capacity}% 󰂄",
-            "format-plugged": "{capacity}% 󰂄 ",
-            "format-alt": "{time} {icon}",
-            "format-icons": [
-                "󰁻",
-            "󰁼",
-            "󰁾",
-            "󰂀",
-            "󰂂",
-            "󰁹"
-            ]
+            "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+            "on-click-right": "pavucontrol"
         },
         "custom/pacman": {
-            "format": "󰅢 {}",
+            "format": "󰅢   {}",
             "interval": 30,   
-            "exec": "checkupdates | wc -l",
+            "exec": "CHECKUPDATES_DB=\"/tmp/checkup-db-${UID}-$$\" checkupdates | wc -l",
             "exec-if": "exit 0",
-            "on-click": "kitty sh -c 'yay -Syu; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
+            "on-click": "kitty sh -c 'yay -Syu; flatpak update; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
             "signal": 8,
             "tooltip": false
         },

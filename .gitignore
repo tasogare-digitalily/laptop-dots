@@ -13,3 +13,12 @@
 !wal/colorschemes/dark/*
 !wal/colorschemes/light/*
 !wal/templates/*
+!/noctalia/config.toml
+!/kitty/kitty.conf
+!/fastfetch/config.jsonc
+!/wayle/config.toml
+!/wayle/runtime.toml
+!/wayle/schema.json
+!/wayle/tombi.toml
+!/Code - OSS/User/settings.json
+!/parity/**

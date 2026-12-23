@@ -71,7 +71,7 @@ hl.env("QT_SCALE_FACTOR", "1.5")
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "thunar"
+local fileManager = "luciole"
 
 
 -------------------

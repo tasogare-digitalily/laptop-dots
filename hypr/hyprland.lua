@@ -413,7 +413,23 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-regi
 hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/music-applet")) -- ~/Git/music-applet, toggles
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle digitalily/spotify-overlay:overlay")) -- spotify overlay, toggles
-hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd("$HOME/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty toggle")) -- drop-down terminal
+local dropkitty = "$HOME/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty"
+hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd(dropkitty .. " toggle")) -- drop-down terminal
+
+-- hide the drop-down when switching workspace or opening a bar panel (control center etc.)
+local function hideDropkitty()
+  for _, layer in ipairs(hl.get_layers()) do
+    if layer.namespace == "kitty-quick-access" and layer.mapped ~= false then
+      hl.exec_cmd(dropkitty .. " hide")
+      return
+    end
+  end
+end
+hl.on("workspace.active", hideDropkitty)
+hl.on("workspace.special_active", hideDropkitty)
+hl.on("layer.opened", function(layer)
+  if layer and layer.namespace == "noctalia-attached-panel" then hideDropkitty() end
+end)
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("$HOME/.config/hypr/audio-fix.sh")) -- reset audio/bluetooth
 
 

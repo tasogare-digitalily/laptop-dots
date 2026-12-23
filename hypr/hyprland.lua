@@ -93,8 +93,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("sleep 2 && hyprctl reload &")
 --   hl.exec_cmd("wal -R")
   hl.exec_cmd("noctalia")
---   remove waybar for now
---   hl.exec_cmd("waybar")
   hl.exec_cmd("awww-daemon")
   hl.exec_cmd("xwaylandvideobridge")
   -- disabling below to see if that fixes the weird wallpaper issue

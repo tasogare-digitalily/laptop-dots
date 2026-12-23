@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Brings a machine to parity with this desktop's setup: the packages that
-# hypr/, waybar/, wofi/, wal/, noctalia/, kitty/, fontconfig/, and
+# hypr/, waybar/, wal/, noctalia/, kitty/, fontconfig/, and
 # "Code - OSS"/User/settings.json (this repo's tracked configs) actually
 # invoke at runtime (including the Cozette font), plus the native Spotify + Spicetify +
 # Noctalia color-integration setup (spotify-launcher install, Comfy +
@@ -150,7 +150,7 @@ manifest_note "=== bootstrap-desktop-parity.sh run started ==="
 
 # ---------- 0. packages the tracked configs actually invoke at runtime ----------
 # Sourced from an audit of hypr/hyprland.lua (autostart + keybinds),
-# waybar/config + waybar/scripts/*, and wofi/config. Trivial base-system
+# waybar/config + waybar/scripts/*. Trivial base-system
 # packages (systemd, dbus, procps-ng, psmisc, systemd-sysvcompat) are
 # skipped as guaranteed-present on any usable Arch desktop. hyprlock,
 # swaync, and wlogout are deliberately NOT here: fully replaced by
@@ -159,7 +159,7 @@ manifest_note "=== bootstrap-desktop-parity.sh run started ==="
 # uses were swaync's notification sound and the old pre-noctalia matugen
 # config — noctalia does its own color generation internally).
 PACMAN_DESKTOP_PACKAGES=(
-  hyprland noctalia waybar wofi                             # core session/shell
+  hyprland noctalia waybar                                  # core session/shell
   awww hyprpicker hyprpolkitagent xdg-desktop-portal xdg-desktop-portal-hyprland
   kitty thunar firefox code discord steam                  # hyprland.lua vars/autostart
   brightnessctl playerctl wireplumber pavucontrol blueman   # hardware/media keybinds

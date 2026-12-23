@@ -21,40 +21,6 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 ---- COLOR SETUP ----
 ---------------------
 
--- Load colors from wal cache
-local function parse_hyprland_colors(path)
-    local file = io.open(path, "r")
-    if not file then
-        return {}
-    end
-
-    local vars = {}
-
-    for line in file:lines() do
-        local key, value = line:match("^%s*%$([%w_]+)%s*=%s*(.-)%s*$")
-        if key and value then
-            value = value:gsub("^%s*(.-)%s*$", "%1")
-
-            if value:match('^".*"$') or value:match("^'.*'$") then
-                value = value:sub(2, -2)
-            elseif value:match("^%d+%.%d+$") then
-                value = tonumber(value)
-            elseif value:match("^%d+$") then
-                value = tonumber(value)
-            end
-
-            vars[key] = value
-            _G[key] = value
-        end
-    end
-
-    file:close()
-    return vars
-end
-
-local colors_path = os.getenv("HYPR_COLORS_CONF") or (os.getenv("HOME") .. "/.cache/wal/colors-hyprland.conf")
-local colors = parse_hyprland_colors(colors_path)
-
 ------------------
 ---- MONITORS ----
 ------------------
@@ -106,7 +72,6 @@ hl.env("QT_SCALE_FACTOR", "1.5")
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "pkill wofi || wofi --show drun -n"
 
 
 -------------------
@@ -127,7 +92,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start opentabletdriver")
   hl.exec_cmd("sleep 2 && hyprctl reload &")
 --   hl.exec_cmd("wal -R")
---   hl.exec_cmd("/home/digitalily/Git/wayle/target/release/wayle panel start")
   hl.exec_cmd("noctalia")
 --   remove waybar for now
 --   hl.exec_cmd("waybar")
@@ -188,8 +152,7 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = colors.color9, -- { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = colors.color5,
+            -- set by noctalia from the wallpaper, see the end of this file
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -481,12 +444,6 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---------------------
 
 hl.layer_rule({
-  match        = { namespace = "wofi" },
-  blur         = true,
-  ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
   match        = { namespace = "logout_dialog" },
   blur         = true,
   dim_around = true,
@@ -728,3 +685,8 @@ hl.window_rule({
     center = true,
     size = { 960, 600 },
 })
+
+-- For Noctalia Color templates: window borders. noctalia writes noctalia.lua (untracked);
+-- pcall keeps this config working if the file doesn't exist yet.
+local themed, noctalia = pcall(function() return require("noctalia") end)
+if themed then noctalia.apply_theme() end

@@ -6,7 +6,6 @@
 !/waybar/themes/*
 !/waybar/assets/*
 !/wlogout/*
-!/wofi/*
 !/swaync/*
 !wal/*
 !wal/colorschemes/*
@@ -16,10 +15,6 @@
 !/noctalia/config.toml
 !/kitty/kitty.conf
 !/fastfetch/config.jsonc
-!/wayle/config.toml
-!/wayle/runtime.toml
-!/wayle/schema.json
-!/wayle/tombi.toml
 !/Code - OSS/User/settings.json
 !/parity/**
 !/starship.toml
@@ -30,3 +25,5 @@
 /fontconfig/conf.d/*
 !/fontconfig/conf.d/50-cozette-mono.conf
 !/.gitattributes
+# written by noctalia from the wallpaper
+/hypr/noctalia.lua

@@ -266,7 +266,7 @@ wallpaper_scheme = "vibrant"
         [theme.templates.user.spicetify]
         input_path = "/home/digitalily/.local/state/noctalia/community-templates/spicetify/spicetify_colorful.ini"
         output_path = "$XDG_CONFIG_HOME/spicetify/Themes/Colorful/color.ini"
-        post_hook = "bash '/home/digitalily/.local/state/noctalia/community-templates/spicetify/apply.sh'"
+        post_hook = "bash '/home/digitalily/.config/hypr/spicetify-recolor.sh'"
 
         # ~/Git/music-applet; the running applet watches the output and recolors live.
         [theme.templates.user.music-applet]

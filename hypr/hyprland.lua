@@ -135,7 +135,6 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("xwaylandvideobridge")
   -- disabling below to see if that fixes the weird wallpaper issue
 --   hl.exec_cmd("sleep .5 && awww restore")
-  hl.exec_cmd("pypr")
   hl.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ 0")
   hl.env("ELECTRON_OZONE_PlATFORM_HINT", "wayland")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
@@ -414,6 +413,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-regi
 hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/music-applet")) -- ~/Git/music-applet, toggles
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle digitalily/spotify-overlay:overlay")) -- spotify overlay, toggles
+hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd("$HOME/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty toggle")) -- drop-down terminal
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("$HOME/.config/hypr/audio-fix.sh")) -- reset audio/bluetooth
 
 
@@ -486,6 +486,15 @@ hl.layer_rule({
   ignore_alpha = 0.5,
   blur = true,
   blur_popups = true,
+})
+
+-- drop-down terminal: slide out from under the bar, blurred like noctalia's panels
+hl.layer_rule({
+  name = "dropkitty",
+  match = { namespace = "^kitty-quick-access$" },
+  animation = "slide top",
+  blur = true,
+  ignore_alpha = 0.5,
 })
 
 --------------------------------

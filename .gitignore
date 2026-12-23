@@ -24,3 +24,8 @@
 !/parity/**
 !/starship.toml
 !/kitty/quick-access-terminal.conf
+!/fontconfig/
+/fontconfig/*
+!/fontconfig/conf.d/
+/fontconfig/conf.d/*
+!/fontconfig/conf.d/50-cozette-mono.conf

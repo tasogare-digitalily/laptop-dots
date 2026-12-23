@@ -29,3 +29,4 @@
 !/fontconfig/conf.d/
 /fontconfig/conf.d/*
 !/fontconfig/conf.d/50-cozette-mono.conf
+!/.gitattributes

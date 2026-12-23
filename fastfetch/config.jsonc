@@ -22,29 +22,12 @@
   "logo": {
     "type": "kitty-direct",
     "source": "/home/digitalily/.face",
-    "height": 14,
-    "width": 30,
+    "height": 15,
+    "width": 35,
     "padding": {
       "top": 1,
       "left": 1,
       "right": 2
-    },
-    "color": {
-      "1": "#63a5ef",
-      "2": "#8663ef"
-    }
-  },
-  "display": {
-    "color": {
-      "keys": "#78a5ef",
-      "title": "#8678ef"
-    },
-    "percent": {
-      "color": {
-        "green": "#c278ef",
-        "yellow": "#8db3f1",
-        "red": "#fd4663"
-      }
     }
   }
 }

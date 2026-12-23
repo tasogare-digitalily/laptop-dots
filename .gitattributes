@@ -1,0 +1,4 @@
+# Noctalia writes wallpaper colours into this file; leave them out of git.
+# Needs this once per clone (without it, the colours just show up as edits again):
+#   git config filter.fastfetch-colors.clean "jq 'del(.logo.color, .display.color, .display.percent.color) | if .display.percent == {} then del(.display.percent) else . end | if .display == {} then del(.display) else . end'"
+/fastfetch/config.jsonc filter=fastfetch-colors

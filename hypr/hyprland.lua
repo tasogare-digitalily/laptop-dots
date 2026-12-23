@@ -68,36 +68,13 @@ hl.monitor({
   scale = 1.25,
 })
 
-hl.monitor({
-  output = "DP-1",
-  mode = "3840x2160@60",
-  position = "0x0",
-  scale = 2,
-})
-
-hl.monitor({
-  output = "DP-2",
-  mode = "3840x2160@60",
-  position = "1920x0",
-  scale = 2,
-})
-
 -- setup for my wacom tablet
 hl.device({
     name = "wacom-one-pen-display-13-pen",
     output = "HDMI-A-1"
 })
 
--- set wacom tablet to mirror second monitor
-hl.monitor({
-    output = "HDMI-A-1",
-    mode = "1920x1080@60",
-    position = "3840x0",
-    scale = 1,
-    mirror = "DP-2"
-
-})
-
+-- anything plugged in: native resolution, placed automatically
 hl.monitor({
     output   = "",
     mode     = "preferred",

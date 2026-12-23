@@ -1,11 +1,6 @@
 *
 !*/
 !/hypr/*
-!wal/*
-!wal/colorschemes/*
-!wal/colorschemes/dark/*
-!wal/colorschemes/light/*
-!wal/templates/*
 !/noctalia/config.toml
 !/kitty/kitty.conf
 !/fastfetch/config.jsonc

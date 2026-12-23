@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Brings a machine to parity with this desktop's setup: the packages that
-# hypr/, wal/, noctalia/, kitty/, fontconfig/, and
+# hypr/, noctalia/, kitty/, fontconfig/, and
 # "Code - OSS"/User/settings.json (this repo's tracked configs) actually
 # invoke at runtime (including the Cozette font), plus the native Spotify + Spicetify +
 # Noctalia color-integration setup (spotify-launcher install, Comfy +
@@ -169,7 +169,7 @@ PACMAN_DESKTOP_PACKAGES=(
 )
 AUR_DESKTOP_PACKAGES=(
   xwaylandvideobridge opentabletdriver
-  python-pywal16 python-pywalfox                             # wal/ templates + the active "pywalfox" noctalia community template
+  python-pywalfox                                            # the active "pywalfox" noctalia community template (Firefox)
   cozette-ttf cozette-otb                                    # kitty.conf + noctalia font_family (CozetteVector)
 )
 

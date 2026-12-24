@@ -8,6 +8,7 @@
 !/parity/**
 !/starship.toml
 !/kitty/quick-access-terminal.conf
+!/greeter/*
 !/fontconfig/
 /fontconfig/*
 !/fontconfig/conf.d/

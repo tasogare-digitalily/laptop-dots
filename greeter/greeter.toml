@@ -1,0 +1,37 @@
+# Noctalia greeter settings. Colours and font come from Noctalia's sync (sync.toml).
+
+[appearance]
+hide_logo = true
+scheme_selector_position = "hidden"
+password_style = "random"
+
+# Solid background: a full tint covers the wallpaper with the theme's background
+# colour, which Noctalia picks from that wallpaper. Synced wallpapers are per screen,
+# so each screen needs its own entry.
+[appearance.wallpaper]
+tint = 1.0
+
+[appearance.wallpapers.eDP-1]
+tint = 1.0
+
+[appearance.wallpapers.HDMI-A-1]
+tint = 1.0
+
+[appearance.wallpapers.DP-1]
+tint = 1.0
+
+[appearance.wallpapers.DP-2]
+tint = 1.0
+
+# The banner from the old login screen, above the clock. The weekday is Japanese
+# because /etc/greetd/config.toml starts the greeter with LC_TIME=ja_JP.UTF-8.
+[clock]
+time_format = '錦上京\n{:%H:%M}'
+date_format = '%Y年%-m月%-d日（%a）'
+
+# A little smaller than the desktop, which uses 1.25.
+[output]
+scales = "eDP-1:1.1"
+
+[idle]
+timeout = 300

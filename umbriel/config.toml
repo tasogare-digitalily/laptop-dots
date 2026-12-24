@@ -1,0 +1,318 @@
+# Umbriel port of ~/.config/hypr/hyprland.lua. Changes apply on save; autostart
+# only runs at login. Check with: umbriel config validate
+
+# Border and panel colours, written by Noctalia from the wallpaper.
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+show_cheatsheet = false
+xwayland_native_resolution = true
+autostart = [
+  "umbriel msg workspace-switch 一",  # otherwise login lands on an unnamed "1"
+  "noctalia",
+  "systemctl --user start opentabletdriver",
+  "pactl set-sink-mute @DEFAULT_SINK@ 0",
+  "~/.config/hypr/locked-sleep.sh",
+  "~/.config/umbriel/dropkitty-autohide.sh",
+  "sleep 3 && discord",
+  "sleep 4 && bash ~/.config/hypr/spotify-spicetify.sh",
+  "sleep 5 && steam",
+  "sleep 9 && thunderbird",
+]
+
+# ---------- screens and workspaces ----------
+
+[output.eDP-1]
+mode = "1920x1200@60"
+position = [0, 0]
+scale = 1.25
+focus_at_startup = true
+workspaces = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+
+# Empty workspaces come and go, as on Hyprland.
+[[workspace]]
+name = "一"
+persistent = false
+
+[[workspace]]
+name = "二"
+persistent = false
+
+[[workspace]]
+name = "三"
+persistent = false
+
+[[workspace]]
+name = "四"
+persistent = false
+
+[[workspace]]
+name = "五"
+persistent = false
+
+[[workspace]]
+name = "六"
+persistent = false
+
+[[workspace]]
+name = "七"
+persistent = false
+
+[[workspace]]
+name = "八"
+persistent = false
+
+[[workspace]]
+name = "九"
+persistent = false
+
+[[workspace]]
+name = "十"
+persistent = false
+
+# ---------- look ----------
+
+[appearance]
+border_width = 1
+corner_radius = 10
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 5
+radius = 3
+
+[appearance.shadow]
+enabled = true
+softness = 4
+
+# Umbriel keeps an empty workspace on the bar until
+# this finishes, so slower values make the bar lag behind quick switching.
+[animation.beziers]
+almost_linear = [0.5, 0.5, 0.75, 1.0]
+
+[animation.workspaces]
+style = "slide"
+curve = "almost_linear"
+duration_ms = 180
+
+[layout]
+mode = "dwindle"
+gap = 4
+
+# Hyprland's 10px outer gap = gap + struts
+[layout.struts]
+left = 6
+right = 6
+top = 6
+bottom = 6
+
+[layout.dwindle]
+preserve_split = true
+
+# ---------- input ----------
+
+[input]
+tiled_edge_resize = true
+
+[input.keyboard]
+layout = "us"
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.cursor]
+size = 24
+
+[input.mouse]
+sensitivity = -0.1
+
+[input.touchpad]
+tap = true
+disable_while_typing = true
+sensitivity = -0.1
+
+[[input.device]]
+name = "TPPS/2 Elan TrackPoint"
+sensitivity = -0.7
+
+[input.tablet]
+map_to_output = "HDMI-A-1"
+
+# ---------- scratchpads (Hyprland's special workspaces) ----------
+
+[[scratchpad]]
+name = "spotify"
+layout.mode = "dwindle"
+
+[[scratchpad]]
+name = "discord"
+layout.mode = "dwindle"
+
+[[scratchpad]]
+name = "steam"
+layout.mode = "dwindle"
+
+[[scratchpad]]
+name = "mail"
+layout.mode = "dwindle"
+
+# Never shown. Keeps the X11 screen-share bridge out of the way.
+[[scratchpad]]
+name = "hidden"
+capture_launches = false
+
+# ---------- window rules (later ones win) ----------
+
+[[window_rule]]
+blur = true
+opacity = 0.8
+
+[[window_rule]]
+match.is_focused = true
+opacity = 0.88
+
+[[window_rule]]
+match.app_id = ["^fusion360[.]exe$", "^net-runelite-client-RuneLite$", "^net-runelite-launcher-Launcher$"]
+opacity = 1.0
+
+[[window_rule]]
+match.app_id = "^[Ss]potify$"
+default_scratchpad = "spotify"
+
+[[window_rule]]
+match.app_id = "^discord$"
+default_scratchpad = "discord"
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Steam$"
+default_scratchpad = "steam"
+
+[[window_rule]]
+match.app_id = "^org[.]mozilla[.]Thunderbird$"
+default_scratchpad = "mail"
+
+[[window_rule]]
+match.app_id = "^xwaylandvideobridge$"
+default_scratchpad = "hidden"
+default_focused = false
+background_render = true
+blur = false
+opacity = 0.0
+
+# RuneLite's little helper popups must not take focus
+[[window_rule]]
+match.app_id = ["^net-runelite-client-RuneLite$", "^net-runelite-launcher-Launcher$"]
+match.title = "^win0$"
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.title = ["Network Manager", "Bluetooth Devices", "Volume Control"]
+default_floating = true
+
+# R.E.P.O. and Blue Prince
+[[window_rule]]
+match.app_id = ["^steam_app_3241660$", "^steam_app_1569580$"]
+confine_pointer = true
+
+[[window_rule]]
+match.app_id = "^dev[.]digitalily[.]MusicApplet$"
+default_floating = true
+default_pinned = true
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Umbriel(SharePicker|Shortcuts)$"
+default_floating = true
+default_floating_size_px = { width = 900, height = 640 }
+
+[[window_rule]]
+match.app_id = "^kitty-float$"
+default_floating = true
+default_floating_size_px = { width = 960, height = 600 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# ---------- panels ----------
+
+[[layer_rule]]
+match.namespace = ["^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$", "^kitty-quick-access$"]
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+# ---------- keys ----------
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn kitty --class kitty-float", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+I" = { action = "spawn firefox", repeat = false }
+"Mod+Shift+I" = { action = "spawn firefox -private-window", repeat = false }
+"Mod+Shift+C" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+J" = { action = "layout-toggle-split", repeat = false }
+"Mod+Escape" = { action = "session-quit", repeat = false }
+
+"Mod" = "spawn noctalia msg panel-toggle control-center"
+"Mod+R" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Z" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+M" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Ctrl+Shift+S" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+"Mod+P" = { action = "spawn ~/.local/bin/music-applet", repeat = false }
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle digitalily/spotify-overlay:overlay", repeat = false }
+"Mod+Grave" = { action = "spawn ~/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty toggle", repeat = false }
+"Mod+Shift+A" = { action = "spawn ~/.config/hypr/audio-fix.sh", repeat = false }
+
+"Mod+S" = "scratchpad-toggle discord"
+"Mod+MouseMiddle" = "scratchpad-toggle spotify"
+"Mod+MouseBack" = "scratchpad-toggle steam"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+"Mod+1" = "workspace-switch 一"
+"Mod+Shift+1" = "window-move-to-workspace 一"
+"Mod+2" = "workspace-switch 二"
+"Mod+Shift+2" = "window-move-to-workspace 二"
+"Mod+3" = "workspace-switch 三"
+"Mod+Shift+3" = "window-move-to-workspace 三"
+"Mod+4" = "workspace-switch 四"
+"Mod+Shift+4" = "window-move-to-workspace 四"
+"Mod+5" = "workspace-switch 五"
+"Mod+Shift+5" = "window-move-to-workspace 五"
+"Mod+6" = "workspace-switch 六"
+"Mod+Shift+6" = "window-move-to-workspace 六"
+"Mod+7" = "workspace-switch 七"
+"Mod+Shift+7" = "window-move-to-workspace 七"
+"Mod+8" = "workspace-switch 八"
+"Mod+Shift+8" = "window-move-to-workspace 八"
+"Mod+9" = "workspace-switch 九"
+"Mod+Shift+9" = "window-move-to-workspace 九"
+"Mod+0" = "workspace-switch 十"
+"Mod+Shift+0" = "window-move-to-workspace 十"
+
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl -e4 -n2 set 5%+", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl -e4 -n2 set 5%-", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }

@@ -211,7 +211,7 @@ hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersIn",      enabled = true,  speed = 5.5,  bezier = "easeOutQuint", style = "fade" })
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
@@ -288,7 +288,7 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        force_default_wallpaper = 1,     -- 0: logo, 1: floating shards, 2: anime girl, -1: random
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
         allow_session_lock_restore = true, -- lets noctalia re-take the lock if hyprland restarts while locked
     },
@@ -463,6 +463,7 @@ hl.layer_rule({
   name = "dropkitty",
   match = { namespace = "^kitty-quick-access$" },
   animation = "slide top",
+  order = 1, -- below the bar, which shares its layer
   blur = true,
   ignore_alpha = 0.5,
 })

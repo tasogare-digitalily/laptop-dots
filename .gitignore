@@ -2,6 +2,8 @@
 !*/
 !/hypr/*
 !/noctalia/config.toml
+!/umbriel/config.toml
+!/umbriel/dropkitty-autohide.sh
 !/kitty/kitty.conf
 !/fastfetch/config.jsonc
 !/Code - OSS/User/settings.json

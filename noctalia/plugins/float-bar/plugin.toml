@@ -1,0 +1,41 @@
+id = "digitalily/float-bar"
+name = "Float bar"
+version = "1.0.0"
+plugin_api = 54
+author = "digitalily"
+license = "MIT"
+dependencies = ["hyprctl"]
+tags = ["bar"]
+icon = "layout-navbar"
+description = "Clock, workspaces and music for the Float bar in float.toml."
+
+# Time and Japanese date. Click opens the calendar.
+[[widget]]
+id = "clock"
+entry = "clock.luau"
+hover_highlight = false
+
+  [widget.actions]
+  left = "panel-toggle control-center calendar"
+
+# A thin line between groups of widgets.
+[[widget]]
+id = "line"
+entry = "line.luau"
+hover_highlight = false
+
+# Click opens a workspace, scroll steps through them. One that wants attention lights up.
+[[widget]]
+id = "workspaces"
+entry = "workspaces.luau"
+hover_highlight = false
+
+# Now playing, with a progress line. Click opens the media panel, right click plays or pauses.
+[[widget]]
+id = "media"
+entry = "media.luau"
+hover_highlight = false
+
+  [widget.actions]
+  left = "panel-toggle control-center media"
+  right = "media toggle"

@@ -336,6 +336,10 @@ enabled = false
 [widget.notes]
 type = "noctalia/notes:notes"
 
+    # slides it in, see the end of hypr/hyprland.lua
+    [widget.notes.actions]
+    left = "exec hyprctl eval 'toggleNotes()'"
+
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
 

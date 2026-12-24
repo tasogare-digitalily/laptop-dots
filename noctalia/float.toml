@@ -1,0 +1,48 @@
+# The Float bar: one detached bar with wallpaper all round it. Off until bar-toggle.sh
+# (SUPER + B) turns it on. The everyday bar is bar.default in config.toml.
+# Every icon is the everyday bar's own widget; the clock, workspaces and music are
+# drawn by plugins/float-bar.
+#
+# Once per machine, as Noctalia keeps its plugin list outside this repo:
+#   noctalia msg plugins source add bar-styles path '~/.config/noctalia/plugins'
+#   noctalia msg plugins enable digitalily/float-bar
+# The terminal icon also needs the lowcache/dropkitty plugin and its [widget.dropkitty].
+
+[bar.float]
+enabled = false
+position = "top"
+thickness = 32
+margin_edge = 6
+margin_ends = 96
+padding = 14
+radius = 10
+background_opacity = 0.7
+shadow = true
+contact_shadow = false
+concave_edge_corners = false
+capsule = false
+font_family = "CozetteVector"
+scale = 1.0
+widget_spacing = 12
+start = [ "widget", "float-line-1", "float-clock", "float-line-2", "float-workspaces" ]
+center = [ "float-media" ]
+end = [ "dropkitty", "app-workspaces", "recorder", "todo", "notes", "float-line-3", "bluetooth", "volume", "notifications", "tray" ]
+
+[widget.float-clock]
+type = "digitalily/float-bar:clock"
+
+# thin lines between groups
+[widget.float-line-1]
+type = "digitalily/float-bar:line"
+
+[widget.float-line-2]
+type = "digitalily/float-bar:line"
+
+[widget.float-line-3]
+type = "digitalily/float-bar:line"
+
+[widget.float-workspaces]
+type = "digitalily/float-bar:workspaces"
+
+[widget.float-media]
+type = "digitalily/float-bar:media"

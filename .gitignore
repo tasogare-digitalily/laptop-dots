@@ -9,6 +9,9 @@
 !/starship.toml
 !/kitty/quick-access-terminal.conf
 !/greeter/*
+!/noctalia/float.toml
+!/noctalia/bar-toggle.sh
+!/noctalia/plugins/float-bar/**
 !/fontconfig/
 /fontconfig/*
 !/fontconfig/conf.d/

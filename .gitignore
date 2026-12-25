@@ -17,6 +17,7 @@
 !/fontconfig/conf.d/
 /fontconfig/conf.d/*
 !/fontconfig/conf.d/50-cozette-mono.conf
+!/fontconfig/conf.d/51-cozettejp-mono.conf
 !/.gitattributes
 # written by noctalia from the wallpaper
 /hypr/noctalia.lua

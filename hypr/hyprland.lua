@@ -330,10 +330,24 @@ hl.device({
     sensitivity = -0.5,
 })
 
-hl.device({
-    name = "tpps/2-elan-trackpoint",
-    sensitivity = -.7,
-})
+-- Holding the TrackPoint's middle button normally turns movement into
+-- scrolling, which RuneLite sees as zoom. While RuneLite is focused, pass
+-- the real middle button through so that holding it rotates the camera.
+local trackpointMode
+local function setTrackpointMode(window)
+    local inRunelite = window and (window.class or ""):find("^net%-runelite%-") ~= nil
+    local mode = inRunelite and "no_scroll" or "on_button_down"
+    if mode == trackpointMode then return end
+    trackpointMode = mode
+    hl.device({
+        name = "tpps/2-elan-trackpoint",
+        sensitivity = -.7,
+        scroll_method = mode,
+    })
+end
+setTrackpointMode(nil)
+hl.on("window.active", function() setTrackpointMode(hl.get_active_window()) end)
+hl.on("config.reloaded", function() setTrackpointMode(hl.get_active_window()) end)
 
 ---------------------
 ---- MOUSE BINDS ----

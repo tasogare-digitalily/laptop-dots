@@ -18,6 +18,7 @@
 /fontconfig/conf.d/*
 !/fontconfig/conf.d/50-cozette-mono.conf
 !/fontconfig/conf.d/51-cozettejp-mono.conf
+!/fontconfig/conf.d/52-cozette20-sizes.conf
 !/.gitattributes
 # the Claude desktop app's own data, sign-in cookies included
 /Claude/

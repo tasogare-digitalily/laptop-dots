@@ -1,5 +1,12 @@
 config_version = 13
 
+# The panels use Cozette20, Cozette redrawn on a 20px grid: sharp only at 20 real pixels or a multiple.
+# Panels write most text at 14, so on a 1.25x screen that takes 20 / 14 / 1.25. On a screen of another
+# scale, change the 1.25. This multiplies the bars' font_scale and the plugins' sizes too, which undo it.
+# Built by ~/.local/share/cozette20/build.py and installed per user. Cozette20Medium is a bolder one.
+[accessibility]
+font_scale = 1.142857
+
 [audio]
 enable_sounds = true
 sound_volume = 0.99999997764825821
@@ -10,6 +17,7 @@ center = [ "clock", "workspaces" ]
 contact_shadow = true
 end = [ "clipboard", "network", "app-workspaces", "group:g3", "group:g2", "brightness", "battery", "control-center", "tray", "session" ]
 font_family = "CozetteJP"
+font_scale = 0.875 # undoes accessibility.font_scale
 margin_ends = 300
 radius = 80
 scale = 1.1500000096857548
@@ -54,6 +62,7 @@ enabled = true
 
 [control_center]
 hidden_tabs = [ "monitor", "power", "network" ]
+width = 800 # at the default 700 the contents start between two pixels on a 1.25x screen, which blurs the text
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -239,7 +248,7 @@ auto_check_hours = 1
 enabled = [ "yuuto/arch-updater", "nightwatch75/todo", "noctalia/notes", "noctalia/screen_recorder" ]
 
 [shell]
-font_family = "CozetteJP"
+font_family = "Cozette20"
 password_style = "random"
 polkit_agent = true
 settings_window_translucent = true

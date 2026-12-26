@@ -282,6 +282,11 @@ wallpaper_scheme = "vibrant"
         input_path = "/home/digitalily/.local/share/music-applet/colors.css"
         output_path = "/home/digitalily/.cache/music-applet/colors.css"
 
+        # the picture-in-picture window, quickshell/peek
+        [theme.templates.user.peek]
+        input_path = "/home/digitalily/.config/quickshell/peek/colors.template"
+        output_path = "/home/digitalily/.cache/peek/colors.json"
+
         [theme.templates.user.dropkitty]
         input_path = "/home/digitalily/.config/hypr/dropkitty-color.template"
         output_path = "/home/digitalily/.cache/dropkitty/color"

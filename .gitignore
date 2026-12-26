@@ -13,6 +13,7 @@
 !/noctalia/bar-toggle.sh
 !/noctalia/plugins/float-bar/**
 !/noctalia/plugins/repo-stats/**
+!/quickshell/peek/**
 !/fontconfig/
 /fontconfig/*
 !/fontconfig/conf.d/

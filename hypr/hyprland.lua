@@ -739,5 +739,23 @@ hl.layer_rule({
   no_anim = true,
 })
 
+-- picture-in-picture: a live copy of a window, for a video on another workspace. It slides
+-- in and out by itself, see quickshell/peek/shell.qml
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("$HOME/.config/quickshell/peek/toggle.sh"))
+hl.layer_rule({
+  name = "peek",
+  match = { namespace = "^peek$" },
+  no_anim = true,
+})
+-- Firefox's popped out videos stay out of sight, as peek is what shows them
+hl.window_rule({
+  name = "firefox-popout",
+  match = { class = "^firefox$", title = "^Picture-in-Picture$" },
+  workspace = "special:popout silent",
+  float = true,
+  size = { 1280, 720 },
+  no_initial_focus = true,
+})
+
 -- switch between the everyday bar and Float (noctalia/float.toml)
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("$HOME/.config/noctalia/bar-toggle.sh"))

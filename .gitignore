@@ -19,5 +19,7 @@
 !/fontconfig/conf.d/50-cozette-mono.conf
 !/fontconfig/conf.d/51-cozettejp-mono.conf
 !/.gitattributes
+# the Claude desktop app's own data, sign-in cookies included
+/Claude/
 # written by noctalia from the wallpaper
 /hypr/noctalia.lua

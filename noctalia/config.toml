@@ -12,7 +12,7 @@ enable_sounds = true
 sound_volume = 0.99999997764825821
 
 [bar.default]
-background_opacity = 0.59999998658895493
+background_opacity = 0.52
 center = [ "clock", "workspaces" ]
 contact_shadow = true
 end = [ "clipboard", "network", "app-workspaces", "group:g3", "group:g2", "brightness", "battery", "control-center", "tray", "session" ]

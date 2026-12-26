@@ -387,6 +387,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-regi
 hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region --annotate"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/music-applet")) -- ~/Git/music-applet, toggles
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle digitalily/spotify-overlay:overlay")) -- spotify overlay, toggles
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("noctalia msg panel-toggle nightwatch75/todo:panel")) -- to-do list, toggles
 local dropkitty = "$HOME/.local/state/noctalia/plugins/materialized/community/dropkitty/bin/dropkitty"
 hl.bind(mainMod .. " + grave", hl.dsp.exec_cmd(dropkitty .. " toggle")) -- drop-down terminal
 
@@ -705,7 +706,7 @@ if themed then noctalia.apply_theme() end
 
 -- notes: slide in from the right. Noctalia doesn't animate it, as it's a persistent panel
 -- (that's what lets it lock without redrawing). All its panels share one namespace, so the
--- rule is only on while notes is open. The bar icon runs this, see noctalia/config.toml.
+-- rule is only on while notes is open. The bar icon and SUPER + N run this, see noctalia/config.toml.
 local notesSlide = hl.layer_rule({
   name = "notes-slide",
   match = { namespace = "^noctalia-panel$" },
@@ -738,6 +739,8 @@ hl.layer_rule({
   match = { namespace = "^noctalia-plugin:digitalily/notes:.*$" },
   no_anim = true,
 })
+
+hl.bind(mainMod .. " + N", toggleNotes)
 
 -- picture-in-picture: a live copy of a window, for a video on another workspace. It slides
 -- in and out by itself, see quickshell/peek/shell.qml

@@ -4,6 +4,7 @@
     "editor.fontSize": 13,
     "terminal.integrated.fontFamily": "'CozetteVector', 'DroidSansM Nerd Font', monospace",
     "terminal.integrated.fontSize": 13,
+    "workbench.colorTheme": "NoctaliaTheme",
     "workbench.editor.pinnedTabsOnSeparateRow": true,
     "cSpell.userWords": [
         "tasogare"

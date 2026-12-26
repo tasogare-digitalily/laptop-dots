@@ -1,0 +1,48 @@
+id = "digitalily/repo-stats"
+name = "Repo stats"
+version = "1.0.0"
+plugin_api = 59
+author = "digitalily"
+license = "MIT"
+dependencies = ["gh", "xdg-open"]
+tags = ["bar", "panel", "development"]
+icon = "brand-github"
+description = "GitHub button with a small panel of issues, pull requests, release and branch activity per repo."
+
+# owner/name, one card each
+[[setting]]
+key = "repos"
+type = "string_list"
+label_key = "settings.repos.label"
+description_key = "settings.repos.description"
+default = ["Autotrice/autotrice", "Autotrice/autotrice-web"]
+
+[[setting]]
+key = "refresh_minutes"
+type = "int"
+label_key = "settings.refresh_minutes.label"
+description_key = "settings.refresh_minutes.description"
+default = 5
+min = 1
+max = 120
+
+# Asks GitHub through gh, so it uses gh's sign-in.
+[[service]]
+id = "fetch"
+entry = "fetch.luau"
+
+[[widget]]
+id = "button"
+entry = "button.luau"
+
+  [widget.actions]
+  left = "panel-toggle digitalily/repo-stats:panel"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 280
+height = "content"
+max_height = 600
+placement = "attached"
+open_near_click = true

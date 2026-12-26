@@ -1,1 +1,1 @@
-{ "settings": {} }
+{ "settings": { "icon": "Icon", "tooltip": "Tooltip" } }

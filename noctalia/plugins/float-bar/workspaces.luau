@@ -1,4 +1,6 @@
 --!nonstrict
+local px = require("./pixels.luau")
+local snap = px.snap
 -- Workspaces for the Float bar (Hyprland).
 local list, active = {}, nil
 local urgent = {} -- window address -> true, until its workspace is opened
@@ -22,13 +24,13 @@ local function render()
   for _, ws in list do
     local fill, text = colors(ws)
     table.insert(tiles, ui.row({
-      key = tostring(ws.id), width = ws.id == active and open or width, height = 20, radius = 6, align = "center", justify = "center",
+      key = tostring(ws.id), width = snap(ws.id == active and open or width), height = snap(16), radius = snap(5), align = "center", justify = "center",
       fill = fill, onClick = function() go(ws.id) end,
     }, {
-      ui.label({ text = ws.name, fontSize = 14, color = text }),
+      ui.label({ text = ws.name, fontSize = px.font(14), color = text }),
     }))
   end
-  barWidget.render(ui.row({ gap = many and 0 or 2, align = "center" }, tiles))
+  barWidget.render(ui.row({ gap = many and 0 or snap(2), align = "center" }, tiles))
 end
 
 local function refresh()
@@ -50,7 +52,8 @@ local function refresh()
     calling = {}
     for _, w in data[3] do
       local address = tostring(w.address):gsub("^0x", "")
-      if urgent[address] and not shown[w.workspace.id] then
+      -- an app on a scratchpad has no workspace number, so there's no tile to light up
+      if urgent[address] and type(w.workspace.id) == "number" and not shown[w.workspace.id] then
         still[address] = true
         calling[w.workspace.id] = true
       end

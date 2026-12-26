@@ -1,0 +1,12 @@
+{
+  "settings": {
+    "repos": {
+      "label": "Repositories",
+      "description": "One card each, written as owner/name."
+    },
+    "refresh_minutes": {
+      "label": "Refresh every (minutes)",
+      "description": "Opening the panel also refreshes when the numbers are over a minute old."
+    }
+  }
+}

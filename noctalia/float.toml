@@ -1,20 +1,22 @@
 # The Float bar: one detached bar with wallpaper all round it. Off until bar-toggle.sh
 # (SUPER + B) turns it on. The everyday bar is bar.default in config.toml.
-# Every icon is the everyday bar's own widget; the clock, workspaces and music are
-# drawn by plugins/float-bar.
+# Everything but the bell and the tray is drawn by plugins/float-bar, with its own pixel
+# icons. The buttons still open the same panels and plugins as the everyday bar's.
 #
 # Once per machine, as Noctalia keeps its plugin list outside this repo:
 #   noctalia msg plugins source add bar-styles path '~/.config/noctalia/plugins'
 #   noctalia msg plugins enable digitalily/float-bar
-# The terminal icon also needs the lowcache/dropkitty plugin and its [widget.dropkitty].
+#   noctalia msg plugins enable digitalily/repo-stats
+# The buttons also need yuuto/arch-updater, lowcache/dropkitty, noctalia/screen_recorder,
+# nightwatch75/todo, digitalily/app-workspaces and digitalily/notes.
 
 [bar.float]
 enabled = false
 position = "top"
-thickness = 32
+thickness = 24
 margin_edge = 6
-margin_ends = 96
-padding = 14
+margin_ends = 40 # both ends, there is no setting for just one
+padding = 16
 radius = 10
 background_opacity = 0.7
 shadow = true
@@ -22,11 +24,12 @@ contact_shadow = false
 concave_edge_corners = false
 capsule = false
 font_family = "CozetteJP"
+font_scale = 0.7 # times accessibility.font_scale is 0.8: 13 real pixels on this 1.25x screen, the size Cozette is sharp at
 scale = 1.0
-widget_spacing = 12
-start = [ "widget", "float-line-1", "float-clock", "float-line-2", "float-workspaces" ]
+widget_spacing = 8 # a multiple of 4 is whole pixels at 1.25x
+start = [ "float-updates", "float-line-1", "float-clock", "float-line-2", "float-workspaces" ]
 center = [ "float-media" ]
-end = [ "dropkitty", "app-workspaces", "recorder", "todo", "notes", "float-line-3", "bluetooth", "volume", "notifications", "tray" ]
+end = [ "float-terminal", "float-github", "float-apps", "float-osrs", "float-recorder", "float-todo", "float-notes", "float-line-3", "float-bluetooth", "float-volume", "float-bell", "float-tray" ]
 
 [widget.float-clock]
 type = "digitalily/float-bar:clock"
@@ -46,3 +49,64 @@ type = "digitalily/float-bar:workspaces"
 
 [widget.float-media]
 type = "digitalily/float-bar:media"
+
+# GitHub issues, PRs and branch activity. Used by both bars.
+[widget.repo-stats]
+type = "digitalily/repo-stats:button"
+
+[widget.float-updates]
+type = "digitalily/float-bar:updates"
+
+[widget.float-terminal]
+type = "digitalily/float-bar:terminal"
+
+[widget.float-github]
+type = "digitalily/float-bar:icon"
+icon = "github"
+tooltip = "GitHub"
+
+    [widget.float-github.actions]
+    left = "panel-toggle digitalily/repo-stats:panel"
+
+[widget.float-apps]
+type = "digitalily/float-bar:icon"
+icon = "apps"
+tooltip = "App workspaces"
+
+    [widget.float-apps.actions]
+    left = "panel-toggle digitalily/app-workspaces:menu"
+
+# Old School RuneScape total level, from the hiscores
+[widget.float-osrs]
+type = "digitalily/float-bar:osrs"
+
+[widget.float-recorder]
+type = "digitalily/float-bar:recorder"
+
+[widget.float-todo]
+type = "digitalily/float-bar:todo"
+
+[widget.float-notes]
+type = "digitalily/float-bar:icon"
+icon = "note"
+tooltip = "Notes"
+
+    [widget.float-notes.actions]
+    left = "exec hyprctl eval 'toggleNotes()'"
+
+[widget.float-bluetooth]
+type = "digitalily/float-bar:bluetooth"
+
+[widget.float-volume]
+type = "digitalily/float-bar:volume"
+
+# Noctalia's own, made smaller to sit with the pixel icons
+[widget.float-bell]
+type = "notifications"
+scale = 0.8
+
+[widget.float-tray]
+type = "tray"
+drawer = true
+colorize_icons = true
+scale = 0.8

@@ -12,6 +12,7 @@
 !/noctalia/float.toml
 !/noctalia/bar-toggle.sh
 !/noctalia/plugins/float-bar/**
+!/noctalia/plugins/repo-stats/**
 !/fontconfig/
 /fontconfig/*
 !/fontconfig/conf.d/

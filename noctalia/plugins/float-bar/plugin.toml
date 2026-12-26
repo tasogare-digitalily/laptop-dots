@@ -1,13 +1,13 @@
 id = "digitalily/float-bar"
 name = "Float bar"
 version = "1.0.0"
-plugin_api = 54
+plugin_api = 59
 author = "digitalily"
 license = "MIT"
-dependencies = ["hyprctl"]
+dependencies = ["hyprctl", "wpctl", "pactl", "gdbus", "bluetoothctl"]
 tags = ["bar"]
 icon = "layout-navbar"
-description = "Clock, workspaces and music for the Float bar in float.toml."
+description = "Clock, workspaces, music and pixel icon buttons for the Float bar in float.toml."
 
 # Time and Japanese date. Click opens the calendar.
 [[widget]]
@@ -39,3 +39,93 @@ hover_highlight = false
   [widget.actions]
   left = "panel-toggle control-center media"
   right = "media toggle"
+
+# ── Buttons with an icon from icons/icons.txt ──
+
+# An icon that never changes; its click is set in float.toml.
+[[widget]]
+id = "icon"
+entry = "icon.luau"
+
+  [[widget.setting]]
+  key = "icon"
+  type = "string"
+  label_key = "settings.icon"
+  default = "apps"
+
+  [[widget.setting]]
+  key = "tooltip"
+  type = "string"
+  label_key = "settings.tooltip"
+  default = ""
+
+# Updates waiting. Click opens the arch-updater panel, right click checks again.
+[[widget]]
+id = "updates"
+entry = "updates.luau"
+
+  [widget.actions]
+  left = "panel-toggle yuuto/arch-updater:panel"
+
+# Click opens the audio panel, right click mutes, scroll changes the volume.
+[[widget]]
+id = "volume"
+entry = "volume.luau"
+
+  [widget.actions]
+  left = "panel-toggle control-center audio"
+  right = "volume-mute"
+  scroll_up = "volume-up"
+  scroll_down = "volume-down"
+
+# Click opens the Bluetooth panel, right click turns it on or off.
+[[widget]]
+id = "bluetooth"
+entry = "bluetooth.luau"
+
+  [widget.actions]
+  left = "panel-toggle control-center bluetooth"
+  right = "bluetooth-toggle"
+
+[[widget]]
+id = "recorder"
+entry = "recorder.luau"
+
+[[widget]]
+id = "todo"
+entry = "todo.luau"
+
+  [widget.actions]
+  left = "panel-toggle nightwatch75/todo:panel"
+
+[[widget]]
+id = "terminal"
+entry = "terminal.luau"
+
+  [widget.actions]
+  right = "settings-open-plugin lowcache/dropkitty"
+  middle = "none"
+
+# ── Old School RuneScape ──
+
+# Looks up the last played RuneLite account on Jagex's hiscores.
+[[service]]
+id = "osrs-fetch"
+entry = "osrs-fetch.luau"
+
+# Total level. Click opens the panel below.
+[[widget]]
+id = "osrs"
+entry = "osrs.luau"
+
+  [widget.actions]
+  left = "panel-toggle digitalily/float-bar:osrs-panel"
+
+[[panel]]
+id = "osrs-panel"
+entry = "osrs-panel.luau"
+width = 280
+height = "content"
+max_height = 700
+placement = "attached"
+open_near_click = true

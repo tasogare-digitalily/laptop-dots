@@ -2,10 +2,9 @@
 # Starts Spotify with Spicetify applied. spotify-launcher updates the client on
 # launch, which silently wipes Spicetify's patch, so: fetch any update first,
 # re-patch only if the installed build differs from Spicetify's backup, then
-# hand off to `spicetify watch -s`, which launches Spotify itself (with the
-# debug port it needs for live reload). Do NOT also start spotify-launcher
-# here: two instances race and the watcher's copy crashes, leaving no Spotify
-# and no live theme updates.
+# start Spotify. Colours come from Noctalia's spicetify-noctalia template: its
+# noctalia.js extension picks up new ones live, so no `spicetify watch` (and no
+# remote debugging port) is needed.
 
 SPOTIFY_BIN="$HOME/.local/share/spotify-launcher/install/usr/share/spotify/spotify"
 INI="$HOME/.config/spicetify/config-xpui.ini"
@@ -26,4 +25,5 @@ if [ -n "$installed" ] && [ "$installed" != "$backed_up" ]; then
   spicetify backup apply
 fi
 
-exec spicetify watch -s
+# Same flags as spotify-launcher.conf; without them Spotify can start in XWayland.
+exec "$SPOTIFY_BIN" --enable-features=UseOzonePlatform --ozone-platform=wayland

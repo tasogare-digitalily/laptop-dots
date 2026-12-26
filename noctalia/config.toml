@@ -275,12 +275,7 @@ wallpaper_scheme = "vibrant"
 
     [theme.templates]
     builtin_ids = [ "kitty", "hyprland", "luciole" ]
-    community_ids = [ "pywalfox", "vscode", "prismlauncher", "steam", "fastfetch" ]
-
-        [theme.templates.user.spicetify]
-        input_path = "/home/digitalily/.local/state/noctalia/community-templates/spicetify/spicetify_colorful.ini"
-        output_path = "$XDG_CONFIG_HOME/spicetify/Themes/Colorful/color.ini"
-        post_hook = "bash '/home/digitalily/.config/hypr/spicetify-recolor.sh'"
+    community_ids = [ "pywalfox", "vscode", "prismlauncher", "steam", "fastfetch", "spicetify-noctalia" ]
 
         # ~/Git/music-applet; the running applet watches the output and recolors live.
         [theme.templates.user.music-applet]

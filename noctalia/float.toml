@@ -8,7 +8,7 @@
 #   noctalia msg plugins enable digitalily/float-bar
 #   noctalia msg plugins enable digitalily/repo-stats
 # The buttons also need yuuto/arch-updater, lowcache/dropkitty, noctalia/screen_recorder,
-# nightwatch75/todo, digitalily/app-workspaces and digitalily/notes.
+# nightwatch75/todo, digitalily/app-workspaces, digitalily/notes and h465855hgg/lyrics.
 
 [bar.float]
 enabled = false
@@ -29,7 +29,7 @@ scale = 1.0
 widget_spacing = 8 # a multiple of 4 is whole pixels at 1.25x
 start = [ "float-updates", "float-line-1", "float-clock", "float-line-2", "float-workspaces" ]
 center = [ "float-media" ]
-end = [ "float-terminal", "float-github", "float-apps", "float-osrs", "float-recorder", "float-todo", "float-notes", "float-line-3", "float-bluetooth", "float-volume", "float-bell", "float-tray" ]
+end = [ "float-lyrics", "float-terminal", "float-github", "float-apps", "float-osrs", "float-recorder", "float-todo", "float-notes", "float-line-3", "float-bluetooth", "float-volume", "float-bell", "float-tray" ]
 
 [widget.float-clock]
 type = "digitalily/float-bar:clock"
@@ -49,6 +49,16 @@ type = "digitalily/float-bar:workspaces"
 
 [widget.float-media]
 type = "digitalily/float-bar:media"
+
+# The line being sung, beside the song. Gone when there are no lyrics.
+[widget.float-lyrics]
+type = "h465855hgg/lyrics:lyrics"
+primary_font_size = 13 # Cozette's sharp size here, like the other widgets' text
+scroll_mode = "static" # nearly every line fits; a longer one grows towards the song
+max_chars = 70 # times char_width is the width: 280, what fits between the song and the buttons
+char_width = 4
+show_cover = false # the song has it
+cue_font_mode = "follow"
 
 # GitHub issues, PRs and branch activity. Used by both bars.
 [widget.repo-stats]

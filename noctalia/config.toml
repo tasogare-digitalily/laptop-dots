@@ -21,7 +21,7 @@ font_scale = 0.875 # undoes accessibility.font_scale
 margin_ends = 300
 radius = 80
 scale = 1.1500000096857548
-start = [ "widget", "group:g1", "recorder", "media", "launcher", "wallpaper" ]
+start = [ "widget", "group:g1", "recorder", "media", "lyrics", "launcher", "wallpaper" ]
 widget_spacing = 7
 
     [[bar.default.capsule_group]]
@@ -244,6 +244,11 @@ scale = 1.5000000149011612
 [plugin_settings."yuuto/arch-updater"]
 auto_check_hours = 1
 
+[plugin_settings."h465855hgg/lyrics"]
+# Only the ones that work without a login or another app. The rest fail, and then a song
+# with no lyrics shows an error instead of hiding the widget.
+lyrics_sources = [ "netease", "lrclib", "qqmusic" ]
+
 [plugins]
 enabled = [ "yuuto/arch-updater", "nightwatch75/todo", "noctalia/notes", "noctalia/screen_recorder" ]
 
@@ -330,6 +335,15 @@ format = "%m/%d - %H:%M"
 
 [widget.launcher]
 enabled = false
+
+[widget.lyrics]
+type = "h465855hgg/lyrics:lyrics"
+primary_font_size = 16 # how wide a kanji really is here, which it works out scrolling from
+font_scale = 0.875 # on top of the bar's; keeps the text its size, 14 / 16
+max_chars = 32 # times char_width is the width: 192, what fits before the workspaces
+char_width = 6
+show_cover = false # media has it
+cue_font_mode = "follow"
 
 [widget.media]
 capsule = true
